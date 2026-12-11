@@ -1,6 +1,7 @@
 {
   "name": "emda-tours-travel",
   "version": "1.0.0",
+  "packageManager": "pnpm@10.18.0",
   "scripts": {
     "build": "echo 'Build completed'"
   }
