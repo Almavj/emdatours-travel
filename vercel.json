@@ -1,5 +1,6 @@
 {
-  "framework": "nextjs",
-  "buildCommand": "npm run build",
-  "installCommand": "npm ci"
+  "version": 2,
+  "buildCommand": "echo 'No build needed'",
+  "outputDirectory": "artifacts/gigantic-tours/dist/public",
+  "framework": null
 }

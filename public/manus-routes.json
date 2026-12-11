@@ -1,9 +1,0 @@
-{
-  "routes": [
-    { "path": "/", "title": "Emda Tours & Travels — Discover Untamed Kenya" },
-    { "path": "/destinations", "title": "Destinations — Emda Tours & Travels" },
-    { "path": "/destinations/:slug", "title": "Destination detail — Emda Tours & Travels" },
-    { "path": "/emda-studio-control", "title": "Emda Studio Control" },
-    { "path": "/emda-studio-control/login", "title": "Studio access" }
-  ]
-}
