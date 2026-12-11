@@ -1,0 +1,21 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { useState } from "react";
+import { destinations } from "@/lib/data";
+import { Coordinate, ContourField, SectionLabel } from "./Decor";
+
+const pins = [
+  { top: "32%", left: "45%", slug: "maasai-mara-great-migration", label: "Mara" },
+  { top: "48%", left: "60%", slug: "amboseli-elephant-kilimanjaro", label: "Amboseli" },
+  { top: "20%", left: "63%", slug: "samburu-special-five", label: "Samburu" },
+  { top: "37%", left: "54%", slug: "ol-pejeta-mount-kenya", label: "Ol Pejeta" },
+  { top: "72%", left: "76%", slug: "diani-lamu-swahili-coast", label: "Diani" }
+];
+
+export function RegionMap() {
+  const [active, setActive] = useState(pins[0]);
+  const destination = destinations.find((item) => item.slug === active.slug) || destinations[0];
+  return <section className="relative overflow-hidden bg-[#F5EFE4] px-6 py-24 text-[#090B0A] md:px-12 md:py-32"><ContourField className="opacity-70" /><div className="relative mx-auto max-w-[1440px]"><div className="grid items-end gap-10 md:grid-cols-[.8fr_1.2fr]"><div><SectionLabel number="03 / 05" light>Interactive field notes</SectionLabel><h2 className="display mt-7 max-w-lg text-6xl leading-[.82] md:text-8xl">Kenya, in <em>coordinates.</em></h2><p className="mt-8 max-w-md text-sm leading-7 text-[#090B0A]/65">Five landscapes. One instinct: to go deeper. Hover a beacon to find the mood, the species and the season waiting there.</p><div className="mt-10 flex items-center gap-3"><Coordinate>{destination.coordinates}</Coordinate><span className="h-px w-10 bg-[#C45B33]" /><span className="mono text-[10px] uppercase tracking-[.12em] text-[#090B0A]/50">{destination.region}</span></div></div><div className="relative min-h-[480px] overflow-hidden border border-[#090B0A]/20 bg-[#243626] p-5 text-[#F5EFE4] md:min-h-[620px]"><div className="absolute inset-0 opacity-25" style={{ backgroundImage: "radial-gradient(ellipse at 50% 50%, transparent 0 25%, rgba(212,163,56,.5) 25.2% 25.5%, transparent 25.8% 46%, rgba(212,163,56,.3) 46.2% 46.5%, transparent 46.8% 68%, rgba(212,163,56,.2) 68.2% 68.5%, transparent 68.8%), linear-gradient(40deg, transparent 48%, rgba(212,163,56,.16) 48.3% 48.6%, transparent 49%), linear-gradient(-20deg, transparent 49%, rgba(212,163,56,.14) 49.3% 49.6%, transparent 50%)" }} /><div className="absolute left-6 top-6"><div className="eyebrow">The expedition atlas</div><div className="mono mt-2 text-[9px] tracking-[.12em] text-[#F5EFE4]/55">EQUATOR / EAST AFRICA / 2026</div></div><div className="absolute bottom-6 left-6"><div className="display text-4xl">{destination.title}</div><div className="mt-2 text-xs text-[#F5EFE4]/55">{destination.wildlife.slice(0, 3).join(" · ")}</div></div>{pins.map((pin) => <button key={pin.slug} onMouseEnter={() => setActive(pin)} onClick={() => setActive(pin)} className="group absolute -translate-x-1/2 -translate-y-1/2" style={{ top: pin.top, left: pin.left }} aria-label={`Explore ${pin.label}`}><span className={`beacon-pulse absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D4A338] ${active.slug === pin.slug ? "opacity-100" : "opacity-60"}`} /><span className={`relative flex h-3 w-3 items-center justify-center rounded-full bg-[#D4A338] shadow-[0_0_18px_rgba(212,163,56,.8)] transition group-hover:scale-150 ${active.slug === pin.slug ? "scale-150" : ""}`} /><span className="mt-3 block whitespace-nowrap text-[9px] uppercase tracking-[.12em] text-[#D4A338] opacity-0 transition group-hover:opacity-100">{pin.label}</span></button>)}<div className="absolute right-5 top-1/2 -translate-y-1/2"><MapPin size={17} className="text-[#D4A338]" /><div className="mt-2 h-20 w-px bg-[#D4A338]/40" /></div></div></div><div className="mt-8 flex justify-end"><Link href={`/destinations/${destination.slug}`} className="group flex items-center gap-3 text-[10px] uppercase tracking-[.18em] text-[#C45B33]">Explore this region <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C45B33] transition group-hover:bg-[#C45B33] group-hover:text-[#F5EFE4]"><ArrowUpRight size={14} /></span></Link></div></div></section>;
+}

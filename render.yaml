@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: emda-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm test
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: EMDA_ADMIN_EMAIL
+        sync: false
+      - key: EMDA_ADMIN_PASSWORD
+        sync: false
+      - key: EMDA_SESSION_SECRET
+        sync: false
