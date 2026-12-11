@@ -19,7 +19,7 @@ Emda's travel website for Kenyan safaris, destinations, and tour bookings.
 - `artifacts/emda-tours/` — public site, admin page, and Supabase schema.
 - `artifacts/api-server/` — contact, newsletter, and health API routes.
 - `lib/` — shared workspace packages.
-- `render.yaml` — Render static frontend and API service configuration.
+- `render.yaml` — Render API service configuration; `vercel.json` configures the frontend.
 
 The Vite development server proxies `/api` to the API server on port 5000 by
 default. Set `API_PORT` to use a different local API port.

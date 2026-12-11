@@ -1,6 +1,7 @@
 {
   "version": 2,
-  "buildCommand": "echo 'No build needed'",
+  "installCommand": "corepack enable && corepack prepare pnpm@10.18.0 --activate && pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm --filter @workspace/emda-tours build",
   "outputDirectory": "artifacts/emda-tours/dist/public",
   "framework": null
 }

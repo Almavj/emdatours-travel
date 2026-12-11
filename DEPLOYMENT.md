@@ -1,21 +1,37 @@
-# Render deployment
+# Deployment
 
-The root `render.yaml` defines two Render services: a static frontend and the
-API service used by the contact and newsletter forms. Create a Blueprint in
-Render from this repository and deploy both services.
+The frontend is a Vercel static deployment. The API is a Render web service
+defined in the root `render.yaml`.
 
-Enter the prompted secrets in Render; do not commit them:
+## Render API
 
-- **API service:** `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
-  `BREVO_API_KEY`, `BREVO_FROM_EMAIL`, and `CONTACT_EMAIL_TO`.
-- **Static site:** `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-- `VITE_API_HOST` is linked to the API service automatically by the Blueprint.
+Set these variables on the Render API service. Do not commit their values:
 
-The frontend variables are embedded at build time. If you change them in
-Render later, rebuild and redeploy the static site.
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `BREVO_API_KEY`
+- `BREVO_FROM_EMAIL`
+- `BREVO_FROM_NAME` (defaults to `Emda Tours and Travel`)
+- `CONTACT_EMAIL_TO`
+
+Use the repository root as the Render service's root directory. The Render API
+URL is `https://emdatours-travel-api.onrender.com`.
+
+## Vercel frontend
+
+The root `vercel.json` builds and publishes the frontend. Set these Vercel
+environment variables for each environment you deploy:
+
+- `VITE_API_URL=https://emdatours-travel-api.onrender.com`
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+
+These Vite variables are embedded at build time. Rebuild and redeploy Vercel
+after changing them. Never expose the Supabase service-role key to Vercel.
+
+## Supabase setup
 
 Before using the admin or communications features, run
 `artifacts/emda-tours/supabase/schema.sql` in the Supabase SQL editor. Create
 an admin user in Supabase Auth and set `app_metadata.role` to `admin`. The API
-service uses Render's free web-service plan by default and may spin down while
-idle.
+uses Render's free web-service plan by default and may spin down while idle.
