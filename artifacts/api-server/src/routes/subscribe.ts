@@ -1,6 +1,6 @@
 import { Router, type IRouter, type Request as ExpressRequest, type Response as ExpressResponse } from "express";
 import { logger } from "../lib/logger.js";
-import { escapeHtml, getContactRecipients, insertCommunication, sendResendEmail } from "../lib/supabase-rest.js";
+import { escapeHtml, getContactRecipients, insertCommunication, sendBrevoEmail } from "../lib/supabase-rest.js";
 
 const router: IRouter = Router();
 
@@ -24,14 +24,14 @@ router.post("/subscribe", async (req: ExpressRequest, res: ExpressResponse) => {
       status: "subscribed",
     }, true);
 
-    const emailDelivery = await sendResendEmail({
+    const emailDelivery = await sendBrevoEmail({
       to: getContactRecipients(),
       subject: "New Emda newsletter subscriber",
       html: `<p>New subscriber: <strong>${escapeHtml(normalizedEmail)}</strong></p>`,
     });
 
     if (emailDelivery.status !== "sent") {
-      logger.warn({ emailDelivery }, "Newsletter subscription saved; Resend email notification was not delivered.");
+      logger.warn({ emailDelivery }, "Newsletter subscription saved; Brevo email notification was not delivered.");
     }
 
     res.status(201).json({

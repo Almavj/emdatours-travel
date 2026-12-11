@@ -31,7 +31,7 @@ export async function insertCommunication(
   }
 }
 
-export async function sendResendEmail({
+export async function sendBrevoEmail({
   to,
   subject,
   html,
@@ -42,32 +42,35 @@ export async function sendResendEmail({
   html: string;
   replyTo?: string;
 }) {
-  const apiKey = process.env["RESEND_API_KEY"];
-  const from = process.env["RESEND_FROM_EMAIL"];
+  const apiKey = process.env["BREVO_API_KEY"];
+  const fromEmail = process.env["BREVO_FROM_EMAIL"];
+  const fromName = process.env["BREVO_FROM_NAME"];
 
-  if (!apiKey || !from || to.length === 0) {
+  if (!apiKey || !fromEmail || !fromName || to.length === 0) {
     return { status: "not-configured" as const };
   }
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
-        authorization: `Bearer ${apiKey}`,
+        "api-key": apiKey,
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        from,
-        to,
+        sender: { email: fromEmail, name: fromName },
+        to: to.map(email => ({ email })),
         subject,
-        html,
-        ...(replyTo ? { reply_to: replyTo } : {}),
+        htmlContent: html,
+        ...(replyTo ? { replyTo: { email: replyTo } } : {}),
       }),
     });
 
-    return response.ok
-      ? { status: "sent" as const }
-      : { status: "failed" as const, httpStatus: response.status };
+    if (!response.ok) {
+      const detail = await response.text();
+      return { status: "failed" as const, httpStatus: response.status, detail: detail.slice(0, 500) };
+    }
+    return { status: "sent" as const };
   } catch {
     return { status: "failed" as const };
   }

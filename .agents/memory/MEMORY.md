@@ -1,1 +1,1 @@
-- [Gigantic Tours migration](gigantic-tours.md) — key decisions for the Next.js → React/Vite migration
+- [Emda Tours migration](emda-tours.md) — key decisions for the Next.js → React/Vite migration
